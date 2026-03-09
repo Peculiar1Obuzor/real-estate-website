@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DreamHomes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+  </head>
+
+  <body class="bg-gray-50 text-gray-800">
+    <!-- NAVBAR -->
+
+    <nav class="bg-white shadow-md">
+      <div
+        class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <h1 class="text-2xl font-bold text-blue-600">DreamHomes</h1>
+
+        <ul class="hidden md:flex gap-8 font-medium">
+          <li><a href="#" class="hover:text-blue-600">Home</a></li>
+          <li><a href="#" class="hover:text-blue-600">Properties</a></li>
+          <li><a href="#" class="hover:text-blue-600">Agents</a></li>
+          <li><a href="#" class="hover:text-blue-600">About</a></li>
+          <li><a href="#" class="hover:text-blue-600">Contact</a></li>
+        </ul>
+
+        <button id="menuBtn" class="md:hidden">☰</button>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <section
+      class="bg-cover bg-center h-[90vh] flex items-center justify-center text-white"
+      style="
+        background-image: url(https://plus.unsplash.com/premium_photo-1670360414483-64e6d9ba9038?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8aG9tZSUyMGJhY2tncm91bmR8ZW58MHx8MHx8fDA%3D);
+      "
+    >
+      <div class="bg-black/60 p-10 rounded-xl text-center">
+        <h1 class="text-5xl font-bold mb-4">Find Your Dream Home</h1>
+
+        <p class="mb-6 text-lg">Buy, Rent or Sell Properties Easily</p>
+
+        <div class="flex gap-3">
+          <input
+            type="text"
+            placeholder="Search location..."
+            class="px-4 py-3 rounded-lg text-black w-64"
+          />
+
+          <button class="bg-blue-600 px-6 py-3 rounded-lg hover:bg-blue-700">
+            Search
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROPERTIES -->
+
+    <section class="max-w-7xl mx-auto px-6 py-16">
+      <h2 class="text-3xl font-bold mb-10 text-center">Featured Properties</h2>
+
+      <div id="propertyContainer" class="grid md:grid-cols-3 gap-8"></div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+
+    <section class="bg-white py-16">
+      <div
+        class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-10 text-center"
+      >
+        <div class="p-6 shadow rounded-xl">
+          <h3 class="text-xl font-semibold mb-2">Trusted Agents</h3>
+          <p>Professional real estate agents to guide you.</p>
+        </div>
+
+        <div class="p-6 shadow rounded-xl">
+          <h3 class="text-xl font-semibold mb-2">Affordable Homes</h3>
+          <p>We offer homes that fit every budget.</p>
+        </div>
+
+        <div class="p-6 shadow rounded-xl">
+          <h3 class="text-xl font-semibold mb-2">Secure Transactions</h3>
+          <p>Your property deals are safe with us.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+
+    <section class="bg-gray-100 py-16">
+      <h2 class="text-3xl font-bold text-center mb-10">What Clients Say</h2>
+
+      <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 px-6">
+        <div class="bg-white p-6 rounded-xl shadow">
+          <p>"I found my dream house in just a week!"</p>
+          <h4 class="mt-4 font-semibold">— Sarah</h4>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow">
+          <p>"Professional agents and great service."</p>
+          <h4 class="mt-4 font-semibold">— David</h4>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow">
+          <p>"Highly recommended real estate platform."</p>
+          <h4 class="mt-4 font-semibold">— Michael</h4>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="max-w-5xl mx-auto py-16 px-6">
+      <h2 class="text-3xl font-bold text-center mb-10">Contact Us</h2>
+
+      <form class="grid gap-6">
+        <input
+          type="text"
+          placeholder="Full Name"
+          class="border p-3 rounded-lg"
+        />
+
+        <input type="email" placeholder="Email" class="border p-3 rounded-lg" />
+
+        <textarea
+          placeholder="Message"
+          class="border p-3 rounded-lg"
+        ></textarea>
+
+        <button
+          class="bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700"
+        >
+          Send Message
+        </button>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="bg-gray-900 text-white py-8 text-center">
+      <p>© 2026 DreamHomes. All rights reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+      const properties = [
+        {
+          image: "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6",
+          price: "$450,000",
+          location: "California",
+          beds: 3,
+          baths: 2,
+        },
+
+        {
+          image: "https://images.unsplash.com/photo-1572120360610-d971b9d7767c",
+          price: "$720,000",
+          location: "New York",
+          beds: 4,
+          baths: 3,
+        },
+
+        {
+          image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914",
+          price: "$350,000",
+          location: "Texas",
+          beds: 2,
+          baths: 2,
+        },
+      ];
+
+      const container = document.getElementById("propertyContainer");
+
+      properties.forEach((property) => {
+        container.innerHTML += `
+
+<div class="bg-white rounded-xl shadow hover:shadow-xl transition">
+
+<img src="${property.image}" class="rounded-t-xl h-56 w-full object-cover">
+
+<div class="p-5">
+
+<h3 class="text-xl font-bold">${property.price}</h3>
+
+<p class="text-gray-600">${property.location}</p>
+
+<p class="text-sm mt-2">${property.beds} Beds • ${property.baths} Baths</p>
+
+<button class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+View Details
+</button>
+
+</div>
+
+</div>
+
+`;
+      });
+    </script>
+  </body>
+</html>
